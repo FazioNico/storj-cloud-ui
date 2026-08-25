@@ -65,6 +65,10 @@ export class BucketExplorerService implements BucketExplorerServiceInterface {
       throw new Error("Provider is not initialized");
     }
     console.log('[INFO] getFrom', Bucket, Prefix);
+    // reset current path to root when switching bucket
+    if (this._bucketName$.value !== Bucket) {
+      this._filterBy$.next('root');
+    }
     this._bucketName$.next(Bucket);
     // extract content response   
     const items = await this._provider.getFromBucket(Bucket, Prefix)
